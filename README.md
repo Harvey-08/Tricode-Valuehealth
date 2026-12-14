@@ -8,7 +8,7 @@ Automated corporate expense claim auditor that extracts bill fields from PDFs or
 3. **Hybrid Policy RAG & Grounding (`src/retriever.py`, `src/decider.py`)**: Retrieves top-k rules from `data/policy.md` using `BM25Okapi` + `sentence-transformers` fused with Reciprocal Rank Fusion (RRF), then validates rule citations with `CitationValidator`.
 4. **Serving (`src/api/main.py`)**: FastAPI service exposing `GET /health`, `GET /version`, `GET /policy/rules`, and `POST /claims/evaluate`.
 
-## Setup & Installation (Fresh Clone)
+## Setup & Installation
 
 ### Prerequisites
 - Python 3.11+
@@ -22,7 +22,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 cp .env.example .env
-# Optional: set GROQ_API_KEY in .env (falls back to deterministic mode if unset)
+# Set your free-tier GROQ_API_KEY in .env (falls back to deterministic mode only if unset or rate-limited)
 ```
 
 ### 2. Start PostgreSQL, Generate Data & Seed Database
