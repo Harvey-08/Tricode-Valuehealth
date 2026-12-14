@@ -25,7 +25,3 @@ python -m unittest discover -s tests -v
 - [API Reference](docs/api.md)
 - [Runbook](docs/runbook.md)
 - [AI Usage Log](AI_USAGE.md)
-
-## Team Ownership
-- **Person 1 (Data Layer, PostgreSQL & Evaluation):** Docker/Postgres setup, `sql/schema.sql`, `sql/indexes.sql`, 50k `claims_history` seeding, `EXPLAIN ANALYZE` query plans, `src/rules_sql.py`, `src/evaluate.py`, `DATA.md`, `docs/data_model.md`.
-- **Person 2 (AI/RAG Pipeline, FastAPI & Testing):** `data/policy.md`, `src/schemas.py`, `src/extractor.py`, `src/retriever.py`, `src/decider.py`, `src/api/main.py`, `tests/test_pipeline.py`, `README.md`, `AI_USAGE.md`, `docs/`.
