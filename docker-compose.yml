@@ -4,7 +4,7 @@ services:
     container_name: expense_claims_db
     restart: unless-stopped
     ports:
-      - "5432:5432"
+      - "5433:5432"
     environment:
       POSTGRES_DB: expense_claims
       POSTGRES_USER: postgres

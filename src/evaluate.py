@@ -53,8 +53,12 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
 def _build_decider(use_postgres: bool = False) -> ClaimDecider:
     settings = Settings(enable_semantic_embeddings=False)
     if use_postgres:
+        import psycopg2
         from src.rules_sql import PostgresRulesBackend
 
+        with psycopg2.connect(settings.database_url) as conn:
+            with conn.cursor() as cur:
+                cur.execute("TRUNCATE claims RESTART IDENTITY CASCADE;")
         backend = PostgresRulesBackend(database_url=settings.database_url)
     else:
         backend = InMemoryRulesBackend()
@@ -72,7 +76,7 @@ def _build_decider(use_postgres: bool = False) -> ClaimDecider:
 
 def evaluate_dataset(
     rows: list[dict[str, Any]], decider: ClaimDecider
-) -> tuple[dict[str, float], list[dict[str, Any]]]:
+) -> tuple[dict[str, float], list[dict[str, Any]], list[dict[str, str]]]:
     """Evaluate baseline and ClaimDecider on a labelled dataset."""
     base_dec_ok = 0
     base_rule_ok = 0
@@ -130,7 +134,7 @@ def evaluate_dataset(
         "system_decision_acc": sys_dec_ok / n,
         "system_rule_acc": sys_rule_ok / n,
     }
-    return metrics, errors, predictions  # type: ignore[return-value]
+    return metrics, errors, predictions
 
 
 def main() -> None:

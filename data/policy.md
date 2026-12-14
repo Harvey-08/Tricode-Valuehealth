@@ -21,5 +21,4 @@
 - **Rule 5.2**: Duplicate bill submissions (matching vendor, bill number, bill date, and amount) are strictly prohibited and must be rejected immediately.
 
 ## 6. Kickoff Policy Additions
-<!-- Add the 2-3 new rules announced at 09:00 kickoff below using Rule 6.1, Rule 6.2, ... -->
-- **Rule 6.1**: (Placeholder) Update at kickoff if weekend claims or additional category caps are announced.
+Add any new policy rules announced at kickoff below using `Rule 6.1`, `Rule 6.2`, etc.

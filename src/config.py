@@ -7,9 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Runtime configuration for the Expense Claim Checker."""
 
-    database_url: str = "postgresql://postgres:postgres@localhost:5432/expense_claims"
+    database_url: str = "postgresql://postgres:postgres@localhost:5433/expense_claims"
     groq_api_key: str = ""
-    llm_model: str = "llama-3.1-8b-instant"
+    llm_model: str = "openai/gpt-oss-20b"
     embedding_model: str = "all-MiniLM-L6-v2"
     policy_path: str = "data/policy.md"
     daily_meal_cap_inr: float = 800.0

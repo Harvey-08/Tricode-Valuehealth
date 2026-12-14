@@ -27,7 +27,7 @@ class PostgresRulesBackend:
     def ping(self) -> bool:
         """Check PostgreSQL connectivity."""
         try:
-            with self._connect() as conn:
+            with psycopg2.connect(self.database_url, connect_timeout=2) as conn:
                 with conn.cursor() as cur:
                     cur.execute("SELECT 1;")
                     cur.fetchone()

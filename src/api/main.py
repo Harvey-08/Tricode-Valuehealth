@@ -31,8 +31,18 @@ app = FastAPI(
 
 @lru_cache
 def get_decider() -> ClaimDecider:
-    """Create and cache a ClaimDecider instance."""
-    return ClaimDecider()
+    """Create and cache a ClaimDecider instance, using Postgres when reachable."""
+    settings = get_settings()
+    backend = None
+    try:
+        from src.rules_sql import PostgresRulesBackend
+
+        pg = PostgresRulesBackend(database_url=settings.database_url)
+        if pg.ping():
+            backend = pg
+    except Exception:
+        backend = None
+    return ClaimDecider(backend=backend, settings=settings)
 
 
 def _get_git_sha() -> str:
