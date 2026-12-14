@@ -35,6 +35,14 @@ python scripts/seed_db.py
 python scripts/benchmark_queries.py
 ```
 
+### Observed `EXPLAIN ANALYZE` Output (50,000 rows)
+- **Query (a) — `employee_id + bill_date` range:**
+  - Before (`Seq Scan on claims_history`, `Rows Removed by Filter: 49972`): **3.758 ms**
+  - After (`Bitmap Index Scan on idx_claims_history_emp_date`): **0.077 ms** (~49x faster)
+- **Query (b) — Duplicate bill check:**
+  - Before (`Seq Scan on claims_history`, `Rows Removed by Filter: 49999`): **5.051 ms**
+  - After (`Index Scan using idx_claims_history_dedup`): **0.043 ms** (~117x faster)
+
 ## 4. Partitioning Design at 50 Million Rows
 At 50M rows, single-table B-tree indexes grow large in memory and vacuum/maintenance times degrade. We would apply **PostgreSQL declarative RANGE partitioning by `bill_date` (monthly)** on `claims_history` (and `bills` if historical retention grows):
 
