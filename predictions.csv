@@ -1,0 +1,36 @@
+claim_uid,decision,rule_id,reason
+CLM-017,approve,1.1,Meal claim ₹560 is within the ₹800 daily cap.
+CLM-075,reject,4.2,Bill date 2026-10-12 is outside approved travel dates.
+CLM-077,reject,4.2,Bill date 2026-10-01 is outside approved travel dates.
+CLM-035,approve,2.1,Cab trip qualifies under airport or after-9-PM policy.
+CLM-029,approve,1.1,Meal claim ₹450 is within the ₹800 daily cap.
+CLM-030,reject,1.1,Cumulative daily meal spend ₹910.00 exceeds ₹800.00/day cap.
+CLM-084,needs_more_info,5.1,Missing or invalid required bill fields: gst_number.
+CLM-043,approve,2.1,Cab trip qualifies under airport or after-9-PM policy.
+CLM-033,approve,1.1,Meal claim ₹450 is within the ₹800 daily cap.
+CLM-034,reject,1.1,Cumulative daily meal spend ₹910.00 exceeds ₹800.00/day cap.
+CLM-015,approve,1.1,Meal claim ₹350 is within the ₹800 daily cap.
+CLM-001,approve,1.1,Meal claim ₹280 is within the ₹800 daily cap.
+CLM-044,approve,2.1,Cab trip qualifies under airport or after-9-PM policy.
+CLM-023,approve,1.1,Meal claim ₹500 is within the ₹800 daily cap.
+CLM-024,reject,1.1,Cumulative daily meal spend ₹960.00 exceeds ₹800.00/day cap.
+CLM-093,approve,1.1,Meal claim ₹310 is within the ₹800 daily cap.
+CLM-094,reject,5.2,"Duplicate bill detected (Green Leaf Lunch Kitchen, #DUP-01, 2026-10-18, ₹310.00)."
+CLM-090,needs_more_info,5.1,Missing or invalid required bill fields: gst_number.
+CLM-076,reject,4.2,Bill date 2026-10-04 is outside approved travel dates.
+CLM-010,approve,1.1,Meal claim ₹350 is within the ₹800 daily cap.
+CLM-060,approve,3.1,Hotel stay complies with policy limits and approval requirements.
+CLM-049,reject,2.1,Daytime non-airport cab rides are not reimbursed.
+CLM-089,needs_more_info,5.1,Missing or invalid required bill fields: bill_date.
+CLM-087,needs_more_info,5.1,Missing or invalid required bill fields: gst_number.
+CLM-039,approve,2.1,Cab trip qualifies under airport or after-9-PM policy.
+CLM-053,approve,3.1,Hotel stay complies with policy limits and approval requirements.
+CLM-066,reject,3.2,Hotel amount ₹5800 exceeds ₹4000 without prior manager approval.
+CLM-050,reject,2.1,Daytime non-airport cab rides are not reimbursed.
+CLM-002,approve,1.1,Meal claim ₹780 is within the ₹800 daily cap.
+CLM-051,reject,2.1,Daytime non-airport cab rides are not reimbursed.
+CLM-065,reject,3.2,Hotel amount ₹6400 exceeds ₹4000 without prior manager approval.
+CLM-088,needs_more_info,5.1,Missing or invalid required bill fields: amount.
+CLM-036,approve,2.1,Cab trip qualifies under airport or after-9-PM policy.
+CLM-048,reject,2.1,Daytime non-airport cab rides are not reimbursed.
+CLM-006,approve,1.1,Meal claim ₹420 is within the ₹800 daily cap.
