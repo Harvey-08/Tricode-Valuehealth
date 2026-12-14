@@ -129,7 +129,7 @@ Tricode-Valuehealth/
 └── requirements.txt                 # Pinned Python dependencies
 ```
 
-## Setup & Installation (Fresh Clone)
+## Setup & Installation
 
 ### Prerequisites
 - Python 3.11+
