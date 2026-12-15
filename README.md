@@ -121,5 +121,8 @@ Evaluated on `data/dev_claims.jsonl` (65 claims) and `data/sealed_test.jsonl` (3
 - [AI Usage Log](AI_USAGE.md)
 
 ## Contributors
-- **Harish Veylan Palanisamy (`Harvey-08`)**: Shared Pydantic schemas and config (`src/schemas.py`, `src/config.py`), numbered reimbursement policy (`data/policy.md`), PDF/LLM bill extractor (`src/extractor.py`), Hybrid RAG retriever (`src/retriever.py`), decision engine & `CitationValidator` (`src/decider.py`), FastAPI endpoints (`src/api/main.py`), unit & API smoke tests (`tests/test_pipeline.py`), CI workflow (`.github/workflows/ci.yml`), and documentation (`README.md`, `AI_USAGE.md`, `docs/`).
-- **Killana Pavan Kumar (`PavanKumarKillana`)**: Docker PostgreSQL setup (`docker-compose.yml`), relational schema & constraints (`sql/schema.sql`), query-plan-verified indexes (`sql/indexes.sql`), seeded synthetic data & sealed test split (`scripts/generate_data.py`), DB loader & `EXPLAIN ANALYZE` benchmarks (`scripts/seed_db.py`, `scripts/benchmark_queries.py`), `PostgresRulesBackend` (`src/rules_sql.py`), evaluation & `predictions.csv` (`src/evaluate.py`), data-layer tests (`tests/test_data_layer.py`), `DATA.md`, and `docs/data_model.md`.
+
+| Member | GitHub | Focus Area | Files & Components Built |
+| :--- | :--- | :--- | :--- |
+| **Harish Veylan Palanisamy** | `Harvey-08` | AI/RAG Pipeline, FastAPI & Testing | `src/schemas.py`, `src/config.py`, `data/policy.md`, `src/extractor.py`, `src/retriever.py`, `src/decider.py`, `src/api/main.py`, `tests/test_pipeline.py`, `.github/workflows/ci.yml`, `README.md`, `AI_USAGE.md`, `docs/` |
+| **Killana Pavan Kumar** | `PavanKumarKillana` | Data Layer, PostgreSQL & Evaluation | `docker-compose.yml`, `sql/schema.sql`, `sql/indexes.sql`, `scripts/generate_data.py`, `scripts/seed_db.py`, `scripts/benchmark_queries.py`, `src/rules_sql.py`, `src/evaluate.py`, `tests/test_data_layer.py`, `predictions.csv`, `DATA.md`, `docs/data_model.md`, `docs/architecture_diagram.svg` |
