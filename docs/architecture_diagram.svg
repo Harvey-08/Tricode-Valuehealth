@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 780" width="1400" height="780" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EFF6FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="780" fill="url(#bgGrad)"/>
+
+  <!-- Header -->
+  <rect x="32" y="24" width="1336" height="74" rx="14" fill="#0F172A" filter="url(#shadow)"/>
+  <text x="56" y="56" fill="#FFFFFF" font-size="22" font-weight="700">Expense Claim Checker (Track A) — System Architecture</text>
+  <text x="56" y="80" fill="#94A3B8" font-size="13" font-weight="500">FastAPI Serving  ·  PyMuPDF + Groq LLM Extraction  ·  PostgreSQL 16 (UNIQUE + Window SQL + ACID)  ·  Hybrid RAG (BM25 + Embeddings + RRF)</text>
+  <rect x="1175" y="42" width="170" height="36" rx="8" fill="#1E293B" stroke="#334155"/>
+  <text x="1260" y="65" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="600">ValueHealth AI · Track A</text>
+
+  <!-- COLUMN 1: FastAPI Service -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="122" width="290" height="440" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <path d="M 32 136 Q 32 122 46 122 L 308 122 Q 322 122 322 136 L 322 172 L 32 172 Z" fill="#2563EB"/>
+    <text x="50" y="153" fill="#FFFFFF" font-size="15" font-weight="700">1. FastAPI Service</text>
+    <text x="242" y="152" fill="#BFDBFE" font-size="11" font-weight="600">src/api/main.py</text>
+  </g>
+
+  <rect x="50" y="190" width="254" height="84" rx="10" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="64" y="213" fill="#1E3A8A" font-size="13" font-weight="700">POST /claims/evaluate</text>
+  <text x="64" y="233" fill="#334155" font-size="11.5">• ClaimForm (employee, grade, dates)</text>
+  <text x="64" y="250" fill="#334155" font-size="11.5">• Bill PDF (base64) or raw bill_text</text>
+  <text x="64" y="266" fill="#2563EB" font-size="11" font-weight="600">→ Returns EvaluateResponse JSON</text>
+
+  <rect x="50" y="290" width="254" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="313" fill="#0F172A" font-size="12.5" font-weight="700">GET /health</text>
+  <text x="64" y="332" fill="#475569" font-size="11.5">Checks PostgresRulesBackend.ping()</text>
+
+  <rect x="50" y="362" width="254" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="385" fill="#0F172A" font-size="12.5" font-weight="700">GET /version</text>
+  <text x="64" y="404" fill="#475569" font-size="11.5">Returns git commit SHA &amp; LLM model</text>
+
+  <rect x="50" y="434" width="254" height="58" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="64" y="457" fill="#0F172A" font-size="12.5" font-weight="700">GET /policy/rules</text>
+  <text x="64" y="476" fill="#475569" font-size="11.5">Lists parsed rules from data/policy.md</text>
+
+  <rect x="50" y="506" width="254" height="38" rx="8" fill="#F1F5F9"/>
+  <text x="177" y="529" text-anchor="middle" fill="#475569" font-size="11" font-weight="600">Pydantic v2 Contracts (src/schemas.py)</text>
+
+  <!-- COLUMN 2: Extraction & Guards -->
+  <g filter="url(#shadow)">
+    <rect x="374" y="122" width="300" height="440" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <path d="M 374 136 Q 374 122 388 122 L 660 122 Q 674 122 674 136 L 674 172 L 374 172 Z" fill="#0D9488"/>
+    <text x="392" y="153" fill="#FFFFFF" font-size="15" font-weight="700">2. Extraction &amp; Guards</text>
+    <text x="585" y="152" fill="#CCFBF1" font-size="11" font-weight="600">src/extractor.py</text>
+  </g>
+
+  <rect x="392" y="190" width="264" height="58" rx="10" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="406" y="213" fill="#134E4A" font-size="12.5" font-weight="700">PDF / Text Ingestion</text>
+  <text x="406" y="232" fill="#334155" font-size="11.5">PyMuPDF extracts text from PDF bytes</text>
+
+  <rect x="392" y="264" width="264" height="82" rx="10" fill="#F0FDFA" stroke="#5EEAD4"/>
+  <text x="406" y="287" fill="#134E4A" font-size="12.5" font-weight="700">BillExtractor (Structured JSON)</text>
+  <text x="406" y="306" fill="#334155" font-size="11.5">• Groq LLM + Instructor → ExtractedBill</text>
+  <text x="406" y="323" fill="#334155" font-size="11.5">• Deterministic regex fallback offline</text>
+  <text x="406" y="338" fill="#0F766E" font-size="10.5" font-weight="600">vendor, bill_no, date, amount, category, GSTIN</text>
+
+  <rect x="392" y="364" width="264" height="76" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="406" y="387" fill="#92400E" font-size="12.5" font-weight="700">Missing Fields Guard (Rule 5.1)</text>
+  <text x="406" y="405" fill="#475569" font-size="11.5">Missing vendor, date, amount, or GSTIN</text>
+  <text x="406" y="424" fill="#B45309" font-size="11" font-weight="700">→ Early exit: needs_more_info</text>
+
+  <rect x="392" y="456" width="264" height="76" rx="10" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="406" y="479" fill="#991B1B" font-size="12.5" font-weight="700">Travel Date Window (Rule 4.2)</text>
+  <text x="406" y="497" fill="#475569" font-size="11.5">Checks travel_start ≤ bill_date ≤ travel_end</text>
+  <text x="406" y="516" fill="#DC2626" font-size="11" font-weight="700">→ Early exit: reject (outside window)</text>
+
+  <!-- COLUMN 3: PostgreSQL 16 Data Layer -->
+  <g filter="url(#shadow)">
+    <rect x="726" y="122" width="310" height="440" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <path d="M 726 136 Q 726 122 740 122 L 1022 122 Q 1036 122 1036 136 L 1036 172 L 726 172 Z" fill="#4F46E5"/>
+    <text x="744" y="153" fill="#FFFFFF" font-size="15" font-weight="700">3. PostgreSQL 16 Layer</text>
+    <text x="954" y="152" fill="#E0E7FF" font-size="11" font-weight="600">src/rules_sql.py</text>
+  </g>
+
+  <rect x="744" y="190" width="274" height="84" rx="10" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="758" y="213" fill="#312E81" font-size="12.5" font-weight="700">Duplicate Bill Guard (Rule 5.2)</text>
+  <text x="758" y="232" fill="#334155" font-size="11">UNIQUE (vendor, bill_number, bill_date, amount)</text>
+  <text x="758" y="249" fill="#334155" font-size="11">Catches psycopg2.errors.UniqueViolation</text>
+  <text x="758" y="265" fill="#DC2626" font-size="11" font-weight="700">→ Reject duplicate immediately</text>
+
+  <rect x="744" y="288" width="274" height="86" rx="10" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="758" y="311" fill="#312E81" font-size="12.5" font-weight="700">Cross-Claim Meal Cap (Rule 1.1)</text>
+  <text x="758" y="330" fill="#334155" font-size="11">SQL Window Function (no Python loops):</text>
+  <text x="758" y="346" fill="#4338CA" font-size="10.5" font-weight="600">SUM(amount) OVER (PARTITION BY emp, date)</text>
+  <text x="758" y="363" fill="#DC2626" font-size="11" font-weight="700">→ Reject if daily total &gt; ₹800</text>
+
+  <rect x="744" y="388" width="274" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="758" y="411" fill="#0F172A" font-size="12.5" font-weight="700">ACID Decision &amp; Audit</text>
+  <text x="758" y="430" fill="#475569" font-size="11">Single transaction (with conn:) writes</text>
+  <text x="758" y="446" fill="#475569" font-size="11">decisions + audit_logs (JSONB details)</text>
+
+  <rect x="744" y="474" width="274" height="70" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="758" y="497" fill="#0F172A" font-size="12.5" font-weight="700">50k History &amp; B-Tree Indexes</text>
+  <text x="758" y="515" fill="#475569" font-size="11">claims_history (emp_date &amp; dedup idx)</text>
+  <text x="758" y="531" fill="#4F46E5" font-size="11" font-weight="600">Verified via EXPLAIN ANALYZE + 50M design</text>
+
+  <!-- COLUMN 4: Hybrid RAG & Decision -->
+  <g filter="url(#shadow)">
+    <rect x="1088" y="122" width="280" height="440" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <path d="M 1088 136 Q 1088 122 1102 122 L 1354 122 Q 1368 122 1368 136 L 1368 172 L 1088 172 Z" fill="#D97706"/>
+    <text x="1106" y="153" fill="#FFFFFF" font-size="15" font-weight="700">4. Hybrid RAG &amp; Output</text>
+  </g>
+
+  <rect x="1106" y="190" width="244" height="62" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="1120" y="213" fill="#78350F" font-size="12.5" font-weight="700">Policy Knowledge Base</text>
+  <text x="1120" y="232" fill="#475569" font-size="11.5">data/policy.md (numbered rules 1.1–6.1)</text>
+
+  <rect x="1106" y="266" width="244" height="82" rx="10" fill="#FFFBEB" stroke="#FCD34D"/>
+  <text x="1120" y="289" fill="#78350F" font-size="12.5" font-weight="700">HybridPolicyRetriever</text>
+  <text x="1120" y="308" fill="#334155" font-size="11">• BM25Okapi (lexical matching)</text>
+  <text x="1120" y="324" fill="#334155" font-size="11">• all-MiniLM-L6-v2 (dense semantic)</text>
+  <text x="1120" y="340" fill="#B45309" font-size="11" font-weight="600">→ RRF (k=60) selects Top-4 rules</text>
+
+  <rect x="1106" y="362" width="244" height="84" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="1120" y="385" fill="#065F46" font-size="12.5" font-weight="700">LLM + CitationValidator</text>
+  <text x="1120" y="404" fill="#334155" font-size="11">Groq + Instructor decides &amp; cites rule_id</text>
+  <text x="1120" y="420" fill="#334155" font-size="11">Self-healing retry loop (up to 3 tries)</text>
+  <text x="1120" y="436" fill="#047857" font-size="10.5" font-weight="600">+ deterministic rule fallback</text>
+
+  <rect x="1106" y="462" width="244" height="82" rx="10" fill="#065F46"/>
+  <text x="1228" y="486" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Auditable DecisionOutput</text>
+  <text x="1228" y="507" text-anchor="middle" fill="#A7F3D0" font-size="11.5" font-weight="600">approve | reject | needs_more_info</text>
+  <text x="1228" y="527" text-anchor="middle" fill="#ECFDF5" font-size="11">Cited Rule ID + One-line Reason</text>
+
+  <!-- Connecting Arrows between main columns -->
+  <line x1="322" y1="232" x2="372" y2="232" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <line x1="674" y1="295" x2="724" y2="295" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#arrowIndigo)"/>
+  <line x1="1036" y1="305" x2="1086" y2="305" stroke="#475569" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <!-- Feedback arrow from Decision to ACID Audit -->
+  <path d="M 1106 490 L 1062 490 L 1062 424 L 1022 424" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowEmerald)"/>
+
+  <!-- BOTTOM STRIP: Offline Data, Seeding, Benchmarking & Evaluation -->
+  <g filter="url(#shadow)">
+    <rect x="32" y="592" width="1336" height="160" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <path d="M 32 606 Q 32 592 46 592 L 1354 592 Q 1368 592 1368 606 L 1368 634 L 32 634 Z" fill="#1E293B"/>
+    <text x="50" y="618" fill="#FFFFFF" font-size="14" font-weight="700">Offline Data Pipeline, SQL Benchmarking &amp; Sealed Evaluation</text>
+    <text x="1150" y="618" fill="#94A3B8" font-size="11.5" font-weight="600">Reproducible via README</text>
+  </g>
+
+  <rect x="52" y="650" width="230" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="66" y="672" fill="#0F172A" font-size="12.5" font-weight="700">scripts/generate_data.py</text>
+  <text x="66" y="690" fill="#475569" font-size="11">Seeded (seed=42) atomic split:</text>
+  <text x="66" y="707" fill="#334155" font-size="11">• dev_claims.jsonl (65)</text>
+  <text x="66" y="723" fill="#334155" font-size="11">• sealed_test.jsonl (35) + 50k CSV</text>
+
+  <rect x="326" y="650" width="230" height="84" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="340" y="672" fill="#0F172A" font-size="12.5" font-weight="700">scripts/seed_db.py</text>
+  <text x="340" y="690" fill="#475569" font-size="11">Parameterized psycopg2 loader:</text>
+  <text x="340" y="707" fill="#334155" font-size="11">• Loads policy_rules &amp; dev claims</text>
+  <text x="340" y="723" fill="#334155" font-size="11">• Bulk loads 50k claims_history</text>
+
+  <rect x="600" y="650" width="245" height="84" rx="10" fill="#EEF2FF" stroke="#A5B4FC"/>
+  <text x="614" y="672" fill="#312E81" font-size="12.5" font-weight="700">scripts/benchmark_queries.py</text>
+  <text x="614" y="690" fill="#334155" font-size="11">EXPLAIN ANALYZE before/after</text>
+  <text x="614" y="707" fill="#334155" font-size="11">sql/indexes.sql on 50k rows:</text>
+  <text x="614" y="723" fill="#4338CA" font-size="11" font-weight="600">Seq Scan → Bitmap/Index Scan</text>
+
+  <rect x="888" y="650" width="235" height="84" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+  <text x="902" y="672" fill="#065F46" font-size="12.5" font-weight="700">src/evaluate.py</text>
+  <text x="902" y="690" fill="#334155" font-size="11">Baseline vs ClaimDecider:</text>
+  <text x="902" y="707" fill="#047857" font-size="11" font-weight="600">Dev: 70.77% → 100.00%</text>
+  <text x="902" y="723" fill="#047857" font-size="11" font-weight="600">Sealed: 65.71% → 100.00%</text>
+
+  <rect x="1166" y="650" width="182" height="84" rx="10" fill="#0F172A"/>
+  <text x="1257" y="678" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="700">predictions.csv</text>
+  <text x="1257" y="698" text-anchor="middle" fill="#94A3B8" font-size="11">35 sealed test outputs</text>
+  <text x="1257" y="716" text-anchor="middle" fill="#38BDF8" font-size="11" font-weight="600">(decision + rule_id)</text>
+
+  <!-- Bottom strip arrows -->
+  <line x1="282" y1="692" x2="322" y2="692" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="556" y1="692" x2="596" y2="692" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="845" y1="692" x2="884" y2="692" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1123" y1="692" x2="1162" y2="692" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>
