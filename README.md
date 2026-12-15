@@ -87,6 +87,9 @@ flowchart TD
 
 ```text
 Tricode-Valuehealth/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                   # GitHub Actions CI running unit & API smoke tests
 ├── data/
 │   ├── dev_claims.jsonl             # Labelled dev set (65 synthetic claims)
 │   ├── policy.md                    # Numbered company reimbursement policy
@@ -95,6 +98,8 @@ Tricode-Valuehealth/
 │   ├── api.md                       # FastAPI endpoint specifications
 │   ├── architecture.md              # Pipeline flow and system diagram
 │   ├── data_model.md                # Schema rationale, EXPLAIN ANALYZE & 50M partitioning design
+│   ├── evaluation.md                # Dev/sealed-test metrics & error analysis
+│   ├── known_limitations.md         # Current system constraints & trade-offs
 │   └── runbook.md                   # Setup, run, test, and troubleshooting guide
 ├── scripts/
 │   ├── benchmark_queries.py         # Runs EXPLAIN ANALYZE before/after sql/indexes.sql on 50k rows
@@ -181,14 +186,11 @@ Evaluated on `data/dev_claims.jsonl` (65 claims) and `data/sealed_test.jsonl` (3
 - **Dev Set (65 claims)**: Baseline `70.77%` decision accuracy -> `ClaimDecider` **`92.31%`** (live Groq + fallback) / **`100.00%`** (deterministic mode)
 - **Sealed Test Set (35 claims)**: Baseline `65.71%` decision accuracy -> `ClaimDecider` **`100.00%`** (outputs written to `predictions.csv`)
 
-## Known Limitations
-- Free-tier Groq API keys have daily request limits (RPD); when rate-limited, `BillExtractor` and `ClaimDecider` fall back to deterministic regex/rule evaluation.
-- Synthetic bills are text-based; scanned image-only PDFs without embedded text require OCR before `pymupdf` extraction.
-- `ENABLE_SEMANTIC_EMBEDDINGS=true` downloads `all-MiniLM-L6-v2` on first run; set `ENABLE_SEMANTIC_EMBEDDINGS=false` for offline BM25-only retrieval.
-
 ## Documentation
 - [Architecture](docs/architecture.md)
 - [Data Model & Query Plans](docs/data_model.md)
+- [Evaluation & Error Analysis](docs/evaluation.md)
+- [Known Limitations](docs/known_limitations.md)
 - [Data Generation & Split (DATA.md)](DATA.md)
 - [API Reference](docs/api.md)
 - [Runbook](docs/runbook.md)
