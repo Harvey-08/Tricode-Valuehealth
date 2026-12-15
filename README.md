@@ -159,6 +159,7 @@ python scripts/seed_db.py
 ```
 
 ### 3. Run Query-Plan Benchmarks (`EXPLAIN ANALYZE` on 50,000 rows)
+PostgreSQL 16 was chosen for `CHECK` constraints, `UNIQUE` duplicate-bill enforcement (`uq_bills_dedup`), SQL window-function meal caps (`SUM() OVER`), and atomic `decisions` + `audit_logs` transactions. Only the two indexes used by our core queries are created:
 ```bash
 python scripts/benchmark_queries.py
 ```
@@ -195,3 +196,7 @@ Evaluated on `data/dev_claims.jsonl` (65 claims) and `data/sealed_test.jsonl` (3
 - [API Reference](docs/api.md)
 - [Runbook](docs/runbook.md)
 - [AI Usage Log](AI_USAGE.md)
+
+## Contributors
+- **Harish Veylan Palanisamy (`Harvey-08`)**: Shared Pydantic schemas and config (`src/schemas.py`, `src/config.py`), numbered reimbursement policy (`data/policy.md`), PDF/LLM bill extractor (`src/extractor.py`), Hybrid RAG retriever (`src/retriever.py`), decision engine & `CitationValidator` (`src/decider.py`), FastAPI endpoints (`src/api/main.py`), unit & API smoke tests (`tests/test_pipeline.py`), CI workflow (`.github/workflows/ci.yml`), and documentation (`README.md`, `AI_USAGE.md`, `docs/`).
+- **Killana Pavan Kumar (`PavanKumarKillana`)**: Docker PostgreSQL setup (`docker-compose.yml`), relational schema & constraints (`sql/schema.sql`), query-plan-verified indexes (`sql/indexes.sql`), seeded synthetic data & sealed test split (`scripts/generate_data.py`), DB loader & `EXPLAIN ANALYZE` benchmarks (`scripts/seed_db.py`, `scripts/benchmark_queries.py`), `PostgresRulesBackend` (`src/rules_sql.py`), evaluation & `predictions.csv` (`src/evaluate.py`), data-layer tests (`tests/test_data_layer.py`), `DATA.md`, and `docs/data_model.md`.
