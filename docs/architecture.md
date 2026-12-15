@@ -2,6 +2,8 @@
 
 ## System Diagram
 
+![Expense Claim Checker System Architecture](architecture_diagram.svg)
+
 ```mermaid
 flowchart TD
     subgraph OFFLINE["Offline Data, Seeding & Evaluation"]

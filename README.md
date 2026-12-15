@@ -4,6 +4,8 @@ Automated corporate expense claim auditor that extracts bill fields from PDFs or
 
 ## Architecture
 
+![Expense Claim Checker System Architecture](docs/architecture_diagram.svg)
+
 ```mermaid
 flowchart TD
     subgraph OFFLINE["Offline Data, Seeding & Evaluation"]
